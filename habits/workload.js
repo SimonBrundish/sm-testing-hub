@@ -26,7 +26,8 @@ globalThis.SMWorkload = (() => {
       if (pattern === 'gap' && index === 2) return null;
       if (!minutes) return {rpe:'rest'};
       const peak = pattern === 'spike' && index < 7;
-      return {minutes:peak ? minutes + 25 : minutes, rpe:peak ? 7 : 5};
+      const tune = index >= 7 && index < 14 && pattern === 'spike' ? 5 : 0;
+      return {minutes:peak ? minutes + 25 : minutes + tune, rpe:peak ? 7 : 5};
     });
   }
 

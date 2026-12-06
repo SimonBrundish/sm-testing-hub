@@ -237,7 +237,7 @@ section.grid, div.grid { display: grid; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script>window.GM_CONFIG = {"supabaseUrl": "https://msnazqefuanyodfzxlwl.supabase.co", "supabaseKey": "sb_publishable_gm7W42jArEcU-yJF_4C4fQ_X7kopcbF"};</script>
-<script src="../habits/workload.js"></script>
+<script src="../habits/workload.js?v=2"></script>
 </head>
 <body>
 <header class="top"><div class="stripe" aria-hidden="true"></div><div class="top-inner">
@@ -1216,7 +1216,8 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
   }
 
   // Columns per measurement interval.
-  function intervalChart(W, { items, unit, guide, color, H = 200, emptyText }) {
+  function intervalChart(W, { items, unit, guide, color, H = 200, emptyText, valueLabels = false }) {
+    if (guide && !Number.isFinite(guide.v)) guide = undefined;
     if (!items.length) return `<div class="empty">${esc(emptyText)}</div>`;
     const left = 44, right = 16, top = 14, bottom = 26;
     const vals = items.map(i => i.v);
@@ -1231,6 +1232,7 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
       const cx = left + step * (i + 0.5), ya = y(Math.max(0, it.v)), yb = y(Math.min(0, it.v));
       s += `<g ${tipAttr(it.tip)}><rect x="${cx - step / 2}" y="${top}" width="${step}" height="${H - top - bottom}" fill="transparent"/>`;
       s += `<rect x="${cx - bw / 2}" y="${ya}" width="${bw}" height="${Math.max(2, yb - ya)}" rx="3" fill="${it.color || color}"/></g>`;
+      if (valueLabels) s += `<text x="${cx}" y="${Math.max(12, ya - 5)}" text-anchor="middle">${Math.round(it.v)}</text>`;
       if (i % every === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(it.label)}</text>`;
     });
     s += `<line class="axis" x1="${left}" x2="${W - right}" y1="${y(0)}" y2="${y(0)}"/>`;
@@ -1741,14 +1743,15 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
     if (p.example && window.SMWorkload) {
       const sessions = SMWorkload.sample('spike');
       const trend = SMWorkload.analyse(sessions);
-      const labels = ['Latest 7 days', '8–14 days ago', '15–21 days ago'];
+      const labels = ['Latest', 'Prior week', '2 weeks ago'];
       const chart = chartSlot('p-workload', W => intervalChart(W, {
         items: trend.weeks.map((week, i) => ({
           v: week.total, label: labels[i],
           color: i === 0 && trend.spike ? 'var(--hot, #BA181F)' : 'var(--accent)',
           tip: `<b>${labels[i]}</b><br>${week.total} AU · ${week.count}/7 days logged`
         })).reverse(),
-        guide: trend.trigger === null ? undefined : {v: trend.trigger, label: 'Review threshold'},
+        guide: Number.isFinite(trend.trigger) ? {v: trend.trigger, label: 'Review threshold'} : undefined,
+        valueLabels: true,
         emptyText: 'No session loads to show.'
       }));
       workloadBody = '<p class="sub">Example workload · three consecutive 7-day totals (AU)</p>' + chart +
