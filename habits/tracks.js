@@ -10,8 +10,8 @@ const classic=[
 
 const habitTracks = {
   classic: {
-    name:'StrengthLab Habit Ladder',
-    intro:'Pick three of the seven StrengthLab habits. Use this week’s coaching cue, then log what you did.',
+    name:'SuperMovers Habit Ladder',
+    intro:'Pick three of the seven habits. Use this week’s coaching cue, then log what you did.',
     link:['https://strengthlab.co.uk/programming#girls-football','Back to StrengthLab online coaching'],
     habits:classic
   },
