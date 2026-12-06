@@ -1,16 +1,16 @@
 const athletes = [
-  {name:'Alex (sample)', track:'Youth football', week:3, practice:2,
+  {name:'Alex (sample)', track:'Youth tennis', week:3, practice:2,
     sleep:[8,8.5,7,8,null,8.5,9,7.5,8,8.5,8,7,8,9],
     rpe:[6,'rest',8,null,5,'rest',7,5,null,6,'rest',7,4,'rest'],
-    habits:[['Check and pack football kit',1,2],['Bring a filled bottle',2,2],['Plan bedtime',3,4]]},
+    habits:[['Sort tennis bag after playing',1,2],['Pack a drink for tennis',2,2],['Plan bedtime',3,4]]},
   {name:'Morgan (sample)', track:'Youth tennis', week:2, practice:0,
     sleep:[9,8.5,9,8.75,9,null,8.75,9,8,8.5,9,8.5,null,9],
     rpe:['rest',7,5,6,null,5,'rest',4,5,'rest',6,5,'rest',7],
     habits:[['Sort tennis bag after playing',2,2],['Pack a drink for tennis',1,2],['Pack a snack for after tennis',1,2]]},
-  {name:'Jamie (sample)', track:'Everyday adults', week:5, practice:4,
+  {name:'Jamie (sample)', track:'Youth tennis', week:5, practice:4,
     sleep:[7,6.75,7.5,null,7,8,7.5,7,7,6.5,null,7.5,8,7],
     rpe:[5,'rest',6,null,'rest',0,4,'rest',6,5,'rest',4,null,6],
-    habits:[['Take a 10-minute walk',3,4],['Do a planned strength session',1,2],['Have a drink with lunch',4,5]]}
+    habits:[['Pick a movement focus before court',1,2],['Complete a planned tennis fitness session',1,2],['Write down one thing I learned after tennis',2,2]]}
 ];
 const roster = document.querySelector('#roster');
 const search = document.querySelector('#athlete-search');

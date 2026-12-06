@@ -1,10 +1,7 @@
-const requested=new URLSearchParams(location.search).get('track');
-const track=Object.hasOwn(habitTracks,requested)?requested:'classic';
-const {name:trackName,intro,habits,link}=habitTracks[track];
-const key='strengthlab-seven-habits-v1'+(track==='classic'?'':':'+track);
+const {name:trackName,intro,habits,link}=tennisProgramme;
+const key='strengthlab-seven-habits-v1:tennis';
 document.querySelector('#track-name').textContent=trackName;
 document.querySelector('#track-intro').textContent=intro;
-document.querySelector('#track-links a[data-track="'+track+'"]').setAttribute('aria-current','page');
 const back=document.querySelector('#coaching-link');
 back.href=link[0];back.textContent=link[1];
 const targetFor=kind=>typeof kind==='number'?kind:kind==='Weekly'?3:7;
