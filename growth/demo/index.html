@@ -1734,8 +1734,26 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
       <form id="edit-p" class="form-grid">${playerFields(p, 'e')}<div class="field" style="align-self:end"><button class="btn" type="submit">Save details</button></div></form>
       <p class="ok" role="status">${esc(S.msg.e || '')}</p></section>`;
 
-    const workload = `<section class="panel"><div class="panel-head"><h3>Training load and recent spikes</h3></div>${p.example && window.SMWorkload ? '<p class="sub">Illustrative workload for this example player.</p>' + SMWorkload.panel(SMWorkload.sample('spike')) : '<p class="sub">No connected session check-ins for this player. Load will appear here once athlete check-ins are linked to the player profile.</p>'}</section>`;
-    return picker + head + playerGauges(p) + cards + charts + workload + hist + playerReader(p) + playerPerf(p) + `<div class="grid2">${addForm}${editForm}</div>`;
+    let workloadBody = '<p class="sub">No connected session check-ins for this player. Load will appear here once athlete check-ins are linked to the player profile.</p>';
+    if (p.example && window.SMWorkload) {
+      const sessions = SMWorkload.sample('spike');
+      const trend = SMWorkload.analyse(sessions);
+      const labels = ['Latest 7 days', '8–14 days ago', '15–21 days ago'];
+      const chart = chartSlot('p-workload', W => intervalChart(W, {
+        items: trend.weeks.map((week, i) => ({
+          v: week.total, label: labels[i],
+          color: i === 0 && trend.spike ? 'var(--hot, #BA181F)' : 'var(--accent)',
+          tip: `<b>${labels[i]}</b><br>${week.total} AU · ${week.count}/7 days logged`
+        })).reverse(),
+        guide: trend.trigger === null ? undefined : {v: trend.trigger, label: 'Review threshold'},
+        emptyText: 'No session loads to show.'
+      }));
+      workloadBody = '<p class="sub">Example workload · three consecutive 7-day totals (AU)</p>' + chart +
+        '<details><summary>Weekly totals and calculation</summary>' + SMWorkload.panel(sessions) + '</details>' +
+        (trend.spike ? `<p class="note"><strong>Review workload:</strong> latest week is ${trend.ratio.toFixed(2)}× the preceding three-week average.</p>` : '');
+    }
+    const workload = `<section class="panel"><div class="panel-head"><h3>Training load and recent spikes</h3></div>${workloadBody}</section>`;
+    return picker + head + workload + playerGauges(p) + cards + charts + hist + playerReader(p) + playerPerf(p) + `<div class="grid2">${addForm}${editForm}</div>`;
   }
 
   const playerFields = (p = {}, pre) => `
