@@ -1,15 +1,12 @@
 const athletes = [
-  {name:'Alex (sample)', track:'Youth tennis', week:3, practice:2,
+  {name:'Alex (sample)', track:'Youth tennis', week:3, practice:2, scenario:'spike',
     sleep:[8,8.5,7,8,null,8.5,9,7.5,8,8.5,8,7,8,9],
-    rpe:[6,'rest',8,null,5,'rest',7,5,null,6,'rest',7,4,'rest'],
     habits:[['Sort tennis bag after playing',1,2],['Pack a drink for tennis',2,2],['Plan bedtime',3,4]]},
-  {name:'Morgan (sample)', track:'Youth tennis', week:2, practice:0,
+  {name:'Morgan (sample)', track:'Youth tennis', week:2, practice:0, scenario:'steady',
     sleep:[9,8.5,9,8.75,9,null,8.75,9,8,8.5,9,8.5,null,9],
-    rpe:['rest',7,5,6,null,5,'rest',4,5,'rest',6,5,'rest',7],
     habits:[['Sort tennis bag after playing',2,2],['Pack a drink for tennis',1,2],['Pack a snack for after tennis',1,2]]},
-  {name:'Jamie (sample)', track:'Youth tennis', week:5, practice:4,
+  {name:'Jamie (sample)', track:'Youth tennis', week:5, practice:4, scenario:'gap',
     sleep:[7,6.75,7.5,null,7,8,7.5,7,7,6.5,null,7.5,8,7],
-    rpe:[5,'rest',6,null,'rest',0,4,'rest',6,5,'rest',4,null,6],
     habits:[['Pick a movement focus before court',1,2],['Complete a planned tennis fitness session',1,2],['Write down one thing I learned after tennis',2,2]]}
 ];
 const roster = document.querySelector('#roster');
@@ -51,7 +48,9 @@ function average(values, suffix='') {
 function renderProfile() {
   const length = Number(windowSelect.value);
   const sleep = active.sleep.slice(0,length);
-  const effort = active.rpe.slice(0,length);
+  const sessions = SMWorkload.sample(active.scenario);
+  const effort = sessions.slice(0,length).map(session => session?.rpe);
+  document.querySelector('#workload').innerHTML = SMWorkload.panel(sessions);
   document.querySelector('#profile-name').textContent = active.name;
   document.querySelector('#profile-track').textContent = active.track;
   const summaries = [

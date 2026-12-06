@@ -1,7 +1,7 @@
 (() => {
   const key = 'strengthlab-check-in-v1';
   const form = document.querySelector('#check-in-form');
-  const {date, sleep, rpe} = form.elements;
+  const {date, sleep, rpe, minutes} = form.elements;
   const status = document.querySelector('#check-in-status');
   const history = document.querySelector('#check-in-history');
   const dateFor = (offset = 0) => {
@@ -23,6 +23,8 @@
     const selected = entries[date.value];
     sleep.value = selected?.sleep ?? '';
     rpe.value = selected?.rpe ?? '';
+    minutes.value = selected?.minutes ?? '';
+    updateDuration();
     const rows = Array.from({length:7}, (_, index) => {
       const day = dateFor(-index);
       const entry = entries[day];
@@ -42,7 +44,8 @@
       row.append(dayCell);
       for (const value of [
         entry?.sleep == null ? '·' : entry.sleep + ' h',
-        entry?.rpe === 'rest' ? 'Rest day' : (entry?.rpe ?? '·')
+        entry?.rpe === 'rest' ? 'Rest day' : (entry?.rpe ?? '·'),
+        entry?.minutes ?? '·'
       ]) {
         const cell = document.createElement('td');
         cell.textContent = value;
@@ -62,6 +65,11 @@
     }
   }
 
+  function updateDuration() {
+    minutes.disabled = rpe.value === '' || rpe.value === 'rest';
+    minutes.required = !minutes.disabled;
+  }
+  rpe.addEventListener('change', updateDuration);
   date.value = dateFor();
   date.addEventListener('change', selectDate);
   form.addEventListener('submit', event => {
@@ -76,7 +84,8 @@
       const entries = read();
       entries[date.value] = {
         sleep: sleep.value === '' ? null : sleep.valueAsNumber,
-        rpe: rpe.value || null
+        rpe: rpe.value || null,
+        minutes: minutes.disabled ? null : minutes.valueAsNumber
       };
       localStorage.setItem(key, JSON.stringify(entries));
       refresh();
