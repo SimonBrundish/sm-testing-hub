@@ -1,0 +1,16 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="./strengthlab-icon.png"><title>StrengthLab Coach Dashboard</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./coach.css"><script defer src="./coach.js"></script></head>
+<body class="coach-page"><header><div><img src="./strengthlab-white.png" width="756" height="154" alt="StrengthLab"><nav><a href="../">Testing Hub</a><a href="./">Athlete Habit Ladder</a></nav></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">COACH DASHBOARD · SAMPLE DATA</p><h1>Review your athletes.</h1><p>See sleep, session effort and habit progress for each athlete.</p></div></section>
+<p class="trial-note">Trial roster. All profiles and entries are fictional. Live athlete check-ins are stored on their own devices.</p>
+<div class="coach-layout">
+<aside class="card"><h2>Athletes</h2><label class="filter">Find an athlete<input type="search" id="athlete-search" placeholder="Name or sport"></label><div id="roster" role="group" aria-label="Select athlete"></div></aside>
+<section class="card" aria-labelledby="profile-name">
+<div class="profile-head"><div><p id="profile-track" class="muted"></p><h2 id="profile-name"></h2></div><label>Review window <select id="window"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></label></div>
+<div id="summary" class="coach-summary"></div>
+<h3>Daily check-ins</h3>
+<div class="check-in-history"><table><thead><tr><th scope="col">Date</th><th scope="col">Sleep</th><th scope="col">Session RPE</th></tr></thead><tbody id="daily"></tbody></table></div>
+<h3>Habit progress</h3><p id="habit-week"></p><ul id="habit-progress"></ul><p id="queued" class="muted"></p>
+</section>
+</div>
+</main></body></html>
