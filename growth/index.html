@@ -212,6 +212,8 @@ section.grid, div.grid { display: grid; }
 .pbar { display: inline-block; width: 64px; height: 8px; border-radius: 4px; background: var(--surface-2); vertical-align: middle; margin-right: 6px; overflow: hidden; }
 .pbar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 
+.workload-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+@media (max-width: 720px) { .workload-grid { grid-template-columns: minmax(0, 1fr); } }
 .gauge { display: grid; gap: 6px; align-content: start; }
 .gauge .chart { min-height: 0; }
 .gauge p.sub { margin: 0; line-height: 1.45; }
@@ -237,7 +239,7 @@ section.grid, div.grid { display: grid; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script>window.GM_CONFIG = {"supabaseUrl": "https://msnazqefuanyodfzxlwl.supabase.co", "supabaseKey": "sb_publishable_gm7W42jArEcU-yJF_4C4fQ_X7kopcbF"};</script>
-<script src="../habits/workload.js?v=2"></script>
+<script src="../habits/workload.js?v=3"></script>
 </head>
 <body>
 <header class="top"><div class="stripe" aria-hidden="true"></div><div class="top-inner">
@@ -1743,20 +1745,23 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
     if (p.example && window.SMWorkload) {
       const sessions = SMWorkload.sample('spike');
       const trend = SMWorkload.analyse(sessions);
-      const labels = ['Latest', 'Prior week', '2 weeks ago'];
-      const chart = chartSlot('p-workload', W => intervalChart(W, {
-        items: trend.weeks.map((week, i) => ({
-          v: week.total, label: labels[i],
-          color: i === 0 && trend.spike ? 'var(--hot, #BA181F)' : 'var(--accent)',
-          tip: `<b>${labels[i]}</b><br>${week.total} AU · ${week.count}/7 days logged`
-        })).reverse(),
-        guide: Number.isFinite(trend.trigger) ? {v: trend.trigger, label: 'Review threshold'} : undefined,
-        valueLabels: true,
-        emptyText: 'No session loads to show.'
+      const chart = chartSlot('p-workload', W => SMWorkload.chart(W, trend, tipAttr));
+      const gaugeMax = Math.max(2, Math.ceil(trend.ratio || 0));
+      const gauge = chartSlot('p-workload-gauge', W => gaugeChart(W, {
+        min: 0, max: gaugeMax, value: trend.ratio,
+        valueText: trend.ratio === null ? 'No reading' : trend.ratio.toFixed(2) + '×',
+        bandText: trend.ratio === null ? 'Incomplete baseline' : trend.spike ? 'Review workload' : 'Below review threshold',
+        bands: [
+          {from: 0, to: SMWorkload.threshold, color: '#1172B7', label: 'Below review threshold'},
+          {from: SMWorkload.threshold, to: gaugeMax, color: '#BA181F', label: 'Review workload'}
+        ]
       }));
-      workloadBody = '<p class="sub">Example workload · three consecutive 7-day totals (AU)</p>' + chart +
-        '<details><summary>Weekly totals and calculation</summary>' + SMWorkload.panel(sessions) + '</details>' +
-        (trend.spike ? `<p class="note"><strong>Review workload:</strong> latest week is ${trend.ratio.toFixed(2)}× the preceding three-week average.</p>` : '');
+      workloadBody = '<p class="sub">Example workload · 10 consecutive 7-day blocks (AU)</p>' +
+        '<div class="workload-grid"><div>' + chart +
+        '<p class="sub">Bars show weekly load (week 10 is latest). <span style="color:#F29224">Orange line shows the rolling four-week average.</span></p></div>' +
+        '<section class="gauge"><span class="label">Latest week vs. preceding four</span>' + gauge +
+        '<p class="sub">Review threshold: 1.30×</p></section></div>' +
+        '<details><summary>Weekly totals and calculation</summary>' + SMWorkload.panel(sessions) + '</details>';
     }
     const workload = `<section class="panel"><div class="panel-head"><h3>Training load and recent spikes</h3></div>${workloadBody}</section>`;
     return picker + head + workload + playerGauges(p) + cards + charts + hist + playerReader(p) + playerPerf(p) + `<div class="grid2">${addForm}${editForm}</div>`;

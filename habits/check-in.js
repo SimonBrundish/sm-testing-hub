@@ -17,12 +17,16 @@
     return JSON.parse(localStorage.getItem(key) || '{}');
   }
 
+  function rating(value) {
+    return /^(?:[1-9]|10)$/.test(String(value)) ? String(value) : '';
+  }
+
   function refresh() {
     date.max = dateFor();
     const entries = read();
     const selected = entries[date.value];
     sleep.value = selected?.sleep ?? '';
-    rpe.value = selected?.rpe ?? '';
+    rpe.value = selected?.rpe === 'rest' ? 'rest' : rating(selected?.rpe);
     minutes.value = selected?.minutes ?? '';
     updateDuration();
     const rows = Array.from({length:7}, (_, index) => {
@@ -44,7 +48,7 @@
       row.append(dayCell);
       for (const value of [
         entry?.sleep == null ? '·' : entry.sleep + ' h',
-        entry?.rpe === 'rest' ? 'Rest day' : (entry?.rpe ?? '·'),
+        entry?.rpe === 'rest' ? 'Rest day' : (rating(entry?.rpe) || '·'),
         entry?.minutes ?? '·'
       ]) {
         const cell = document.createElement('td');
