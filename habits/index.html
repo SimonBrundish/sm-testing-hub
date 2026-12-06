@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="./supermovers-shield.png"><title>SuperMovers Habit Ladder</title><link rel="stylesheet" href="./style.css"><script defer src="./tracks.js"></script><script defer src="./programme.js"></script><script defer src="./check-in.js"></script></head>
+<body><header><div><img src="./supermovers-wordmark.png" width="1158" height="329" alt="SuperMovers"><nav><a href="../">Testing Hub</a><a href="./coach.html">Coach trial</a><a href="#check-in">Daily check-in</a><a href="#today">This week</a><a href="#journey">My progress</a></nav></div></header><main><section class="hero"><div><p class="eyebrow" id="track-name">SUPERMOVERS HABIT LADDER</p><h1>Three habits this week.</h1><p id="track-intro">Pick three of the seven habits. Use this week’s coaching cue, then log what you did.</p></div><span id="heroWeek"></span></section><section class="card check-in" id="check-in" aria-labelledby="check-in-title">
+<h2 id="check-in-title">Daily check-in</h2>
+<p class="muted">Log last night’s sleep and how hard your session felt overall. On a rest day, leave RPE blank or select Rest day.</p>
+<form id="check-in-form">
+<div class="check-in-fields">
+<label>Date <input type="date" name="date" required></label>
+<label>Sleep last night (hours) <input type="number" name="sleep" min="0" max="24" step="0.25" inputmode="decimal" placeholder="e.g. 7.5"></label>
+<label>Session RPE <select name="rpe"><option value="">Choose a rating</option><option value="rest">Rest day</option><option value="0">0 · No effort</option><option value="1">1 · Very easy</option><option value="2">2 · Easy</option><option value="3">3 · Moderate</option><option value="4">4 · Somewhat hard</option><option value="5">5 · Hard</option><option value="6">6</option><option value="7">7 · Very hard</option><option value="8">8</option><option value="9">9 · Near maximal</option><option value="10">10 · Maximal</option></select></label>
+</div>
+<button class="primary" type="submit">Save check-in</button>
+<p id="check-in-status" role="status"></p>
+</form>
+<h3>Last 7 days</h3>
+<p class="muted">Check-ins are saved in this browser. Choose an earlier date to edit it.</p>
+<div class="check-in-history"><table><thead><tr><th scope="col">Day</th><th scope="col">Sleep</th><th scope="col">Session RPE</th></tr></thead><tbody id="check-in-history"></tbody></table></div>
+</section><div class="columns"><section class="card" id="today" aria-labelledby="weekTitle"><h2 id="weekTitle"></h2><div id="week"></div></section><section class="card" id="journey" aria-labelledby="journeyTitle"><h2 id="journeyTitle">My progress</h2><p class="muted">Choose three different habits each week. Leave a week before picking a habit again. Use any one habit up to four times in the six-week block.</p><ol id="ladder"></ol><p id="practice"></p></section></div><footer><p>Agree any individual changes with your coach.</p><p>Trial only. Use sample entries. Use the same browser and device each week. Your choices and ticks stay on this device. On a shared device, anyone using this browser can see them.</p><a id="coaching-link" href="https://www.tennissupermovers.com/programme">Explore Tennis SuperMovers</a></footer></main></body></html>
