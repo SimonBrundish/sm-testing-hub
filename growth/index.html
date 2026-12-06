@@ -237,6 +237,7 @@ section.grid, div.grid { display: grid; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script>window.GM_CONFIG = {"supabaseUrl": "https://msnazqefuanyodfzxlwl.supabase.co", "supabaseKey": "sb_publishable_gm7W42jArEcU-yJF_4C4fQ_X7kopcbF"};</script>
+<script src="../habits/workload.js"></script>
 </head>
 <body>
 <header class="top"><div class="stripe" aria-hidden="true"></div><div class="top-inner">
@@ -1736,7 +1737,8 @@ window.GM_REF = {"age0":4,"step":0.25,"source":"UK90 median (Cole, Freeman & Pre
       <form id="edit-p" class="form-grid">${playerFields(p, 'e')}<div class="field" style="align-self:end"><button class="btn" type="submit">Save details</button></div></form>
       <p class="ok" role="status">${esc(S.msg.e || '')}</p></section>`;
 
-    return picker + head + playerGauges(p) + cards + charts + hist + playerReader(p) + playerPerf(p) + `<div class="grid2">${addForm}${editForm}</div>`;
+    const workload = `<section class="panel"><div class="panel-head"><h3>Training load and recent spikes</h3></div>${p.example && window.SMWorkload ? '<p class="sub">Illustrative workload for this example player.</p>' + SMWorkload.panel(SMWorkload.sample('spike')) : '<p class="sub">No connected session check-ins for this player. Load will appear here once athlete check-ins are linked to the player profile.</p>'}</section>`;
+    return picker + head + playerGauges(p) + cards + charts + workload + hist + playerReader(p) + playerPerf(p) + `<div class="grid2">${addForm}${editForm}</div>`;
   }
 
   const playerFields = (p = {}, pre) => `
