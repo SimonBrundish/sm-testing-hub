@@ -16,7 +16,7 @@ globalThis.SMWorkload = (() => {
     });
     const baseline = weeks.slice(1).reduce((sum,week) => sum + week.total,0) / 3;
     const ratio = weeks.every(week => week.count === 7) && baseline > 0 ? weeks[0].total / baseline : null;
-    return {weeks:weeks.slice(0,3), ratio, spike:ratio !== null && ratio >= threshold};
+    return {weeks:weeks.slice(0,3), ratio, trigger:ratio === null ? null : baseline * threshold, spike:ratio !== null && ratio >= threshold};
   }
 
   function sample(pattern) {
